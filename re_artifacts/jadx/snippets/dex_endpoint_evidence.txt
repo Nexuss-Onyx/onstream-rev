@@ -1,0 +1,24 @@
+// Endpoint -> class evidence map for OnStream metadata/streaming APIs
+// generated: see re_artifacts/scripts/dex_scan.py for reproduction
+/v2/resolvers/manifest (GET, channel=stable, If-None-Match)  -> LAB/Rd;->s, LAB/me;->i  [AB_Rd.java, AB_me.java:1406]
+/v2/resolvers/killswitch                                       -> LAB/me;->h            [AB_me.java:1289]
+/v2/client-config                                              -> LAB/me;->g            [AB_me.java:1103]
+/wefeed-mobile-bff/subject-api/get (detail, host=moviebox.ph)  -> LAB/rZ0;->s case 1    [AB_rZ0.java:204]
+/wefeed-mobile-bff/subject-api/season-info                     -> LAB/rZ0;->s case 0    [AB_rZ0.java:50]
+/wefeed-mobile-bff/subject-api/detail-rec (POST, host header)  -> LAB/IN;->s case 1     [AB_IN.java]
+/wefeed-mobile-bff/subject-api/daily-movie-rec (POST)          -> LAB/t01;              [AB_t01.java:3223]
+/wefeed-mobile-bff/subject-api/trending/v2 (POST)              -> LAB/t01;              [AB_t01.java:1610]
+/wefeed-mobile-bff/subject-api/list (POST)                     -> LAB/me;               [AB_me.java:2321]
+/wefeed-mobile-bff/subject-api/play-info[/v2] (GET)            -> LAB/me;->C/e          [AB_me.java:2389]
+/wefeed-mobile-bff/subject-api/resource (GET)                  -> LAB/me;               [AB_me.java:2682]
+/wefeed-mobile-bff/subject-api/resource-position/v2 (GET)      -> LAB/me;               [AB_me.java:2541]
+/wefeed-mobile-bff/subject-api/get-stream-captions (GET)       -> LAB/t01;              [AB_t01.java:1267]
+/wefeed-mobile-bff/subject-api/get-ext-captions (GET)          -> LAB/t01;              [AB_t01.java:3606]
+/wefeed-mobile-bff/caption-api/get-local-captions (GET)        -> LAB/me;               [AB_me.java:2213]
+/wefeed-mobile-bff/subject-api/search/v2, search/suggest, search-rank/v2 -> LAB/t01;     [AB_t01.java:2798,3010,713]
+/wefeed-mobile-bff/subject-api/bottom-tab, tab-operating (GET) -> LAB/t01;, AB/gu allowlist [AB_t01.java:1552, AB_gu.java]
+/wefeed-mobile-bff/sniff/config (GET)                          -> LAB/me;               [AB_me.java:3329]
+base URLs: https://api6.aoneroom.com (AB.me.A) + failover [api4sg,api5,api4,api3].aoneroom.com (AB.He.a)
+           https://applet-api.aoneroom.com (AB.me.B, novelhub) ; https://api.filmdoos.com mirror gate (AB.gu, AB.me.C)
+           https://api.mbx1232026.com (MovieBoxApplication, AB/fs, AB/b00) ; analytics https://analytics.filmdoos.com
+x-tr-signature = <ts>|2|HmacMD5hex(UPPER(METHOD)+"\n"+signedPath)  -> LAB/me;->j  [AB_me.java:1718-1781]
