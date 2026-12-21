@@ -1,0 +1,14 @@
+name: RE verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run OnStream RE verification
+        run: bash scripts/ci_verify.sh
