@@ -1,0 +1,83 @@
+// Curated resolver excerpt: moviebox.js lines 1-80 (gateway secrets REDACTED)
+// source: re_artifacts/decoded/assets/resolvers/moviebox.js (baseline, hash-pinned by manifest.json)
+// NOTE: full file retained byte-exact in decoded/ for resolver_integrity.py; redaction applies to this excerpt only.
+/* MovieBox original resolver. Raw network transport is provided by Android bridges. */
+(function installMovieBoxResolver() {
+  "use strict";
+
+  const PLUGIN_IDENTIFIER = "moviebox";
+  const PLUGIN_VERSION = "2.5.48";
+  const PLAYBACK_VERSION_TWO_WITH_RESOURCE_FALLBACK_ENABLED = true;
+  const PLAY_INFO_VERSION_ONE_VERSION_FOUR_ENABLED = false;
+  const PLAY_INFO_VERSION_ONE_ENABLED = true;
+  const RESOURCE_VERSION_ONE_VERSION_FOUR_ENABLED = false;
+  const RESOURCE_VERSION_ONE_ENABLED = true;
+  const PLAY_INFO_VERSION_TWO_ENABLED = false;
+  const H5_FALLBACK_ENABLED = false;
+  const SESSION_BOOTSTRAP_PATH = "/wefeed-mobile-bff/tab-operating";
+  const VERSION_ONE_SESSION_BOOTSTRAP_PATH = "/wefeed-mobile-bff/subject-api/bottom-tab";
+  const PLAY_INFO_VERSION_ONE_PATH = "/wefeed-mobile-bff/subject-api/play-info";
+  const RESOURCE_VERSION_ONE_PATH =
+    "/wefeed-mobile-bff/subject-api/resource";
+  const PLAY_INFO_VERSION_TWO_PATH = "/wefeed-mobile-bff/subject-api/play-info/v2";
+  const RESOURCE_POSITION_VERSION_TWO_PATH =
+    "/wefeed-mobile-bff/subject-api/resource-position/v2";
+  const RESOURCE_CONFIGURATION_PATH = "/wefeed-mobile-bff/sniff/config";
+  const MAXIMUM_CONCURRENT_RESOURCE_CONFIGURATION_REQUESTS = 3;
+  const APPLICATION_JSON = "application/json";
+  const AUTHORIZED_MEDIA_HOST = "sacdn.hakunaymatata.com";
+  const PLACEHOLDER_MEDIA_HOST = "macdn.aoneroom.com";
+  const DASH_MANIFEST_FILE_NAME = "index_web.mpd";
+  const HLS_MANIFEST_FILE_NAME = "local.m3u8";
+  const MAXIMUM_STREAM_COUNT = 8;
+  const MAXIMUM_RESOURCE_PAGE_COUNT = 10;
+  const MAXIMUM_DOWNLOAD_RESOLUTION_COUNT = 8;
+  const MAXIMUM_CONCURRENT_DOWNLOAD_RESOLUTION_REQUESTS = 3;
+  const MAXIMUM_DOWNLOAD_RESOURCE_COUNT = 800;
+  const MAXIMUM_HEADER_VALUE_LENGTH = 8192;
+  const MAXIMUM_TITLE_LENGTH = 256;
+  const MAXIMUM_IDENTIFIER_LENGTH = 256;
+  const MAXIMUM_ADVERTISEMENT_PLACEHOLDER_DURATION_SECONDS = 30;
+  const PREVIEW_DURATION_SECONDS = 900;
+  const PREVIEW_DURATION_TOLERANCE_SECONDS = 60;
+  const REQUEST_TIMEOUT_MILLISECONDS = 20_000;
+  const PLAYBACK_HOST_LOOKUP_TIMEOUT_MILLISECONDS = 5_000;
+  const VERSION_ONE_PACKAGE_NAME = "com.community.oneroom";
+  const VERSION_ONE_VERSION_NAME = "4.0.03.0930.03";
+  const VERSION_ONE_VERSION_CODE = 50_020_132;
+  const BACKEND_VERSION_ONE_VERSION_NAME = "3.0.15.0513.03";
+  const BACKEND_VERSION_ONE_VERSION_CODE = 50_020_104;
+  const VERSION_ONE_INSTALL_CHANNEL = "ps";
+  const VERSION_ONE_INSTALL_STORE = "ps";
+  const VERSION_ONE_USER_AGENT = "okhttp/4.12.0";
+  const VERSION_ONE_BASE_URL = "https://api6.aoneroom.com";
+  // Local reuse limit, not a claim about the server's token expiration.
+  const VERSION_ONE_SESSION_MAXIMUM_AGE_MILLISECONDS = 60 * 60 * 1_000;
+  const VERSION_ONE_SESSION_CACHE_KEY = [
+    "moviebox", "playback-session-v1", VERSION_ONE_BASE_URL,
+    VERSION_ONE_PACKAGE_NAME, VERSION_ONE_VERSION_NAME, VERSION_ONE_VERSION_CODE,
+    "backend-contract-3", BACKEND_VERSION_ONE_VERSION_NAME, BACKEND_VERSION_ONE_VERSION_CODE,
+  ].join(":");
+  const VERSION_ONE_GATEWAY_SECRET = "<REDACTED-GATEWAY-SECRET>";
+  const VERSION_ONE_VERSION_FOUR_PACKAGE_NAME = "com.community.oneroom";
+  const VERSION_ONE_VERSION_FOUR_VERSION_NAME = "4.0.02.0831.02";
+  const VERSION_ONE_VERSION_FOUR_VERSION_CODE = 90_020_126;
+  const VERSION_ONE_VERSION_FOUR_INSTALL_CHANNEL = "ps";
+  const VERSION_ONE_VERSION_FOUR_INSTALL_STORE = "ps";
+  const VERSION_ONE_VERSION_FOUR_USER_AGENT = "okhttp/4.12.0";
+  const VERSION_ONE_VERSION_FOUR_BASE_URL = "https://api6.aoneroom.com";
+  const VERSION_ONE_VERSION_FOUR_GATEWAY_SECRET =
+    "<REDACTED-GATEWAY-SECRET>";
+  const VERSION_ONE_VERSION_FOUR_CLIENT_BUILD_CERTIFICATE_SHA256 =
+    "<REDACTED-GATEWAY-SECRET>";
+  const VERSION_ONE_VERSION_FOUR_CLIENT_BUILD_SALT = "oneroom";
+  const RESOURCE_VERSION_ONE_PACKAGE_NAME = "com.community.oneroom";
+  const RESOURCE_VERSION_ONE_VERSION_NAME = "4.0.03.0930.03";
+  const RESOURCE_VERSION_ONE_VERSION_CODE = 50_020_132;
+  const RESOURCE_VERSION_ONE_INSTALL_CHANNEL = "ps";
+  const RESOURCE_VERSION_ONE_INSTALL_STORE = "ps";
+  const RESOURCE_VERSION_ONE_USER_AGENT = "okhttp/4.12.0";
+  const RESOURCE_VERSION_ONE_BASE_URL = "https://api6.aoneroom.com";
+  const RESOURCE_VERSION_ONE_GATEWAY_SECRET =
+    "<REDACTED-GATEWAY-SECRET>";
+  const BASE64_ALPHABET =
